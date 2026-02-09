@@ -1,0 +1,9 @@
+Place your icon.ico file in this directory.
+
+The icon should be:
+- Named: icon.ico
+- Format: ICO format
+- Recommended sizes: 16x16, 32x32, 48x48, 256x256
+- Used for: Application icon, taskbar, and executable
+
+You mentioned you already have an icon prepared - simply copy it here and rename it to "icon.ico".

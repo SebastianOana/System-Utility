@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Utility</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="../../assets/icon.ico" alt="Logo" class="nav-logo">
+                <span>System Utility</span>
+            </div>
+            <div class="nav-actions">
+                <button id="stopAllBtn" class="nav-btn" style="background: #dc3545; border-color: #dc3545;">
+                    <span class="icon">⏹️</span>
+                    Stop All
+                </button>
+                <button id="updateBtn" class="nav-btn">
+                    <span class="icon">🔄</span>
+                    Check Updates
+                </button>
+                <button id="themeToggle" class="nav-btn">
+                    <span class="icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="cleanup">
+                        <span class="icon">🧹</span>
+                        Cleanup
+                    </button>
+                    <button class="tab-btn" data-tab="system-info">
+                        <span class="icon">💻</span>
+                        System Info
+                    </button>
+                    <button class="tab-btn" data-tab="shortcuts">
+                        <span class="icon">⚡</span>
+                        Shortcuts
+                    </button>
+
+                    <button class="tab-btn" data-tab="notes">
+                        <span class="icon">📝</span>
+                        Notes
+                    </button>
+                    <button class="tab-btn" data-tab="terminal">
+                        <span class="icon">💻</span>
+                        Terminal
+                    </button>
+                    <button class="tab-btn" data-tab="options">
+                        <span class="icon">⚙️</span>
+                        Options
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Cleanup Tab -->
+                <div id="cleanup" class="tab-content active">
+                    <h2>System Cleanup</h2>
+                    <div class="cleanup-options">
+                        <div class="cleanup-section">
+                            <h3>Quick Actions</h3>
+                            <button id="fullCleanup" class="action-btn primary">
+                                <span class="icon">🛡️</span>
+                                Full Cleanup (Admin)
+                            </button>
+                            <button id="quickCleanup" class="action-btn">
+                                <span class="icon">⚡</span>
+                                Quick Clean
+                            </button>
+                        </div>
+                        <div class="cleanup-section">
+                            <h3>Advanced Options</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="browserCache" checked>
+                                    <span class="checkmark"></span>
+                                    Browser Cache
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="windowsLogs">
+                                    <span class="checkmark"></span>
+                                    Windows Logs
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="thumbnails">
+                                    <span class="checkmark"></span>
+                                    Thumbnail Cache
+                                </label>
+                            </div>
+                        </div>
+                        <div class="cleanup-section">
+                            <h3>Standard Options</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="tempFiles" checked>
+                                    <span class="checkmark"></span>
+                                    Temporary Files
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="userTemp" checked>
+                                    <span class="checkmark"></span>
+                                    User Temp Files (%temp%)
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="dnsCache" checked>
+                                    <span class="checkmark"></span>
+                                    DNS Cache
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="prefetch" checked>
+                                    <span class="checkmark"></span>
+                                    Prefetch Files
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="recycleBin">
+                                    <span class="checkmark"></span>
+                                    Recycle Bin
+                                </label>
+                            </div>
+                            <button id="customCleanup" class="action-btn">
+                                <span class="icon">🎯</span>
+                                Run Selected
+                            </button>
+                            <button id="adminCleanup" class="action-btn" style="background: #ff6b35; color: white; border-color: #ff6b35;">
+                                <span class="icon">🛡️</span>
+                                Run as Admin
+                            </button>
+                        </div>
+                    </div>
+                    <div id="cleanupResults" class="results-area"></div>
+                </div>
+
+                <!-- System Info Tab -->
+                <div id="system-info" class="tab-content">
+                    <h2>System Information</h2>
+                    <button id="refreshSystemInfo" class="action-btn">
+                        <span class="icon">🔄</span>
+                        Refresh Info
+                    </button>
+                    <div id="systemInfoContent" class="info-grid">
+                        <div class="info-card">
+                            <h3>Loading system information...</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shortcuts Tab -->
+                <div id="shortcuts" class="tab-content">
+                    <h2>Custom Shortcuts</h2>
+                    <div class="shortcuts-header">
+                        <button id="addShortcut" class="action-btn primary">
+                            <span class="icon">➕</span>
+                            Add Shortcut
+                        </button>
+                    </div>
+                    <div id="shortcutsList" class="shortcuts-list">
+                        <!-- Shortcuts will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Notes Tab -->
+                <div id="notes" class="tab-content">
+                    <h2>📝 Notes</h2>
+                    <div class="notes-header">
+                        <button id="addNote" class="action-btn primary">
+                            <span class="icon">➕</span>
+                            Add Note
+                        </button>
+                        <button id="deleteNote" class="action-btn" style="background: #dc3545; color: white;">
+                            <span class="icon">🗑️</span>
+                            Delete Selected
+                        </button>
+                    </div>
+                    <div class="notes-layout">
+                        <div class="notes-list">
+                            <h3>Saved Notes</h3>
+                            <div id="notesList" class="notes-items"></div>
+                        </div>
+                        <div class="notes-editor">
+                            <input type="text" id="noteTitle" placeholder="New Note" class="note-title-input">
+                            <textarea id="noteContent" placeholder="Write your note here..." class="note-content-textarea"></textarea>
+                            <button id="saveNote" class="action-btn primary">Save Note</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terminal Tab -->
+                <div id="terminal" class="tab-content">
+                    <h2>💻 Terminal</h2>
+                    <div class="terminal-controls">
+                        <button id="newTerminal" class="action-btn primary">
+                            <span class="icon">➕</span>
+                            New Terminal
+                        </button>
+                        <button id="clearTerminal" class="action-btn">
+                            <span class="icon">🧹</span>
+                            Clear
+                        </button>
+                        <button id="cmdCommands" class="action-btn">
+                            <span class="icon">📜</span>
+                            CMD Commands
+                        </button>
+                        <button id="psCommands" class="action-btn">
+                            <span class="icon">📜</span>
+                            PS Commands
+                        </button>
+                        <select id="terminalType" class="terminal-select">
+                            <option value="powershell">PowerShell</option>
+                            <option value="cmd">Command Prompt</option>
+                        </select>
+                    </div>
+                    <div class="terminal-container">
+                        <div id="terminalOutput" class="terminal-output"></div>
+                        <div class="terminal-input-container">
+                            <span class="terminal-prompt">PS C:\\></span>
+                            <input type="text" id="terminalInput" class="terminal-input" placeholder="Enter command...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commands Modal -->
+                <div id="commandsModal" class="modal">
+                    <div class="modal-content commands-modal">
+                        <h3 id="commandsModalTitle">Commands</h3>
+                        <div id="commandsList" class="commands-list"></div>
+                        <div class="form-actions">
+                            <button type="button" id="closeCommands" class="action-btn">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-icon">📁</span>
+                        <span id="currentDirectory">C:\\</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">💻</span>
+                        <span id="systemStatus">Ready</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⏱️</span>
+                        <span id="currentTime"></span>
+                    </div>
+                </div>
+
+                <!-- Options Tab -->
+                <div id="options" class="tab-content">
+                    <h2>Application Options</h2>
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <h3>Startup</h3>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="startWithWindows">
+                                <span class="checkmark"></span>
+                                Start with Windows
+                            </label>
+                        </div>
+                        <div class="option-group">
+                            <h3>Appearance</h3>
+                            <button id="themeToggleMain" class="action-btn">
+                                <span class="icon">🎨</span>
+                                Toggle Theme
+                            </button>
+                        </div>
+                        <div class="option-group">
+                            <h3>Application</h3>
+                            <button id="restartApp" class="action-btn">
+                                <span class="icon">🔄</span>
+                                Restart App
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for adding shortcuts -->
+    <div id="shortcutModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Shortcut</h3>
+            <form id="shortcutForm">
+                <div class="form-group">
+                    <label for="shortcutName">Name:</label>
+                    <input type="text" id="shortcutName" required>
+                </div>
+                <div class="form-group">
+                    <label for="shortcutCommand">PowerShell Command:</label>
+                    <textarea id="shortcutCommand" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelShortcut" class="action-btn">Cancel</button>
+                    <button type="submit" class="action-btn primary">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
